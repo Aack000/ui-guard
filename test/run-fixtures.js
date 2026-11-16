@@ -35,6 +35,20 @@ for (const [file, exp] of Object.entries(fixtures)) {
       `${file} @${r.viewport}px ${r.state}  errors=[${actual}] expected=[${expected}]  warns=[${warns.map((w) => w.rule)}]`,
       r.findings.map((f) => `      ${f.severity} ${f.rule} ${f.selector}: ${f.message}`).join('\n')
     );
+    if (exp.errorCounts) {
+      const counts = {};
+      for (const f of r.findings.filter((x) => x.severity === 'error')) counts[f.rule] = (counts[f.rule] || 0) + (f.count || 1);
+      for (const [rule, count] of Object.entries(exp.errorCounts)) {
+        check(counts[rule] === count, `${file} @${r.viewport} ${r.state}: ${rule} count=${counts[rule] || 0} expected=${count}`);
+      }
+    }
+    if (exp.warnCounts) {
+      const counts = {};
+      for (const f of warns) counts[f.rule] = (counts[f.rule] || 0) + (f.count || 1);
+      for (const [rule, count] of Object.entries(exp.warnCounts)) {
+        check(counts[rule] === count, `${file} @${r.viewport} ${r.state}: ${rule} warn count=${counts[rule] || 0} expected=${count}`);
+      }
+    }
     if (exp.warns) {
       for (const w of exp.warns) {
         check(warns.some((x) => x.rule === w), `${file} @${r.viewport} ${r.state}: expected warning ${w}`);

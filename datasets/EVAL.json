@@ -5,6 +5,7 @@
     "total": 148
   },
   "coverage": {
+    "rawMissing": false,
     "rawScopes": 26,
     "evaluated": 141,
     "uncovered": 0,
@@ -19,12 +20,13 @@
   },
   "metrics": {
     "real": {
-      "precision": 1,
+      "precision": null,
       "recall": 1,
       "tp": 16,
       "fn": 0,
       "fp": 0,
-      "tn": 0
+      "tn": 0,
+      "precisionNote": "no verified negatives; precision is not measurable"
     },
     "synthetic": {
       "precision": 1,
@@ -67,6 +69,42 @@
         "precision": null,
         "recall": null,
         "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      }
+    },
+    "S6": {
+      "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "synthetic": {
+        "precision": null,
+        "recall": null,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      }
+    },
+    "S2": {
+      "real": {
+        "precision": null,
+        "recall": null,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "synthetic": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 30,
         "fn": 0,
         "fp": 0,
         "tn": 1
@@ -139,42 +177,6 @@
         "precision": 1,
         "recall": 1,
         "tp": 15,
-        "fn": 0,
-        "fp": 0,
-        "tn": 1
-      }
-    },
-    "S6": {
-      "real": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 1,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 1
-      }
-    },
-    "S2": {
-      "real": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 30,
         "fn": 0,
         "fp": 0,
         "tn": 1
@@ -290,6 +292,8 @@
     }
   },
   "unlabeledFindings": 29,
+  "duplicateUnlabeled": 28,
+  "newUnlabeled": 1,
   "unlabeledFindingList": [
     "P1@375 click:register S5 div.login > div.login-panel > div.login-header > p.login-desc",
     "P1@375 click:register S5 div.login > div.login-panel > div.login-divider > span",
@@ -321,17 +325,23 @@
     "P4@375 click:login S5 div.login-container.teacher-theme > div.login-card > div.login-footer > p",
     "P4@375 baseline S4 header.el-header.navbar > div.navbar-content > div.logo > span"
   ],
+  "evidenceIssues": [],
+  "manifest": {
+    "files": 13,
+    "missing": [],
+    "mismatched": []
+  },
   "uncoveredIds": [],
   "unmeasuredIds": [],
   "staleIds": [],
   "unverifiedNegativeIds": [
+    "real-103",
+    "real-107",
     "real-101",
     "real-102",
-    "real-103",
     "real-104",
     "real-105",
-    "real-106",
-    "real-107"
+    "real-106"
   ],
   "falseNegatives": [],
   "falsePositives": []

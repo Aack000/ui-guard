@@ -18,7 +18,8 @@ usage:
 scan:   exit 0 = no hard errors, 1 = hard errors found
 verify: exit 0 = no new or persisting hard errors, 1 = otherwise
         prints only the delta (new / persisting / fixed) to keep agent context small
-bad usage: exit 2`;
+bad usage: exit 2
+runtime/environment failure: exit 3`;
 
 function parseArgs(argv) {
   const opts = { command: 'scan', viewports: [375, 768, 1280], actions: [] };
@@ -101,6 +102,24 @@ async function run(opts) {
   }
 
   const url = toUrl(opts.url);
+  let baseline = null;
+  if (opts.command === 'verify') {
+    try {
+      baseline = JSON.parse(readFileSync(opts.baseline, 'utf8'));
+    } catch (err) {
+      console.error(`cannot read baseline ${opts.baseline}: ${err.message}`);
+      process.exit(2);
+    }
+    if (!baseline.url) {
+      console.error('baseline has no url; pass a report produced by ui-guard scan');
+      process.exit(2);
+    }
+    if (toUrl(baseline.url) !== url) {
+      console.error(`baseline url mismatch: ${baseline.url} vs ${opts.url}`);
+      process.exit(2);
+    }
+  }
+
   const results = await scan(url, {
     viewports: opts.viewports,
     actions: opts.actions,
@@ -113,18 +132,11 @@ async function run(opts) {
       writeFileSync(opts.out, JSON.stringify({ url, results }, null, 2));
     } catch (err) {
       console.error(`cannot write report ${opts.out}: ${err.message}`);
-      process.exit(2);
+      process.exit(3);
     }
   }
 
   if (opts.command === 'verify') {
-    let baseline;
-    try {
-      baseline = JSON.parse(readFileSync(opts.baseline, 'utf8'));
-    } catch (err) {
-      console.error(`cannot read baseline ${opts.baseline}: ${err.message}`);
-      process.exit(2);
-    }
     const { added, fixed, persisting, skipped } = compare(baseline.results, results);
     const scanError = results.find((r) => r.error);
     const pass = !scanError && added.length === 0 && persisting.length === 0 && skipped.length === 0;
@@ -158,6 +170,6 @@ if (opts.command === 'mcp') {
     await run(opts);
   } catch (err) {
     console.error(`ui-guard: ${err.message}`);
-    process.exit(2);
+    process.exit(3);
   }
 }

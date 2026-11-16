@@ -3,7 +3,7 @@
 //   ui_scan -> agent fixes -> ui_verify -> repeat at most 3 rounds,
 //   then escalate the full report to a human instead of burning tokens.
 import { createInterface } from 'node:readline';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -102,6 +102,36 @@ function summarize(results) {
   return { text: lines.join('\n'), errors, warns };
 }
 
+async function loadBaseline(args) {
+  const { realpathSync, statSync } = await import('node:fs');
+  const invalid = (message) => {
+    const err = new Error(message);
+    err.code = 'INVALID_PARAMS';
+    return err;
+  };
+  let real;
+  try {
+    real = realpathSync(args.baseline);
+  } catch {
+    throw invalid('baseline not found');
+  }
+  if (!real.toLowerCase().startsWith(tmpdir().toLowerCase()) || !/ui-guard-.*\.json$/i.test(real)) {
+    throw invalid('baseline must be a ui-guard report inside the system temp directory');
+  }
+  if (statSync(real).size > 20 * 1024 * 1024) throw invalid('baseline is too large');
+  let baseline;
+  try {
+    baseline = JSON.parse(readFileSync(real, 'utf8'));
+  } catch {
+    throw invalid('baseline is not a valid ui-guard report');
+  }
+  if (!baseline.url) throw invalid('baseline has no url');
+  if (toUrl(baseline.url) !== toUrl(args.url)) {
+    throw invalid(`baseline url mismatch: ${baseline.url} vs ${args.url}`);
+  }
+  return baseline;
+}
+
 async function callTool(name, args, signal = null) {
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) {
@@ -142,6 +172,9 @@ async function callTool(name, args, signal = null) {
       throw err;
     }
   }
+
+  // Validate the baseline before launching Chromium, not after a full scan.
+  const baseline = name === 'ui_verify' ? await loadBaseline(args) : null;
 
   const results = await scan(toUrl(args.url), {
     viewports: Array.isArray(args.viewports) && args.viewports.length ? args.viewports : undefined,
@@ -227,22 +260,6 @@ async function callTool(name, args, signal = null) {
     return `${text}\nbaseline saved: ${reportPath}`;
   }
   if (name === 'ui_verify') {
-    const { readFileSync, realpathSync, statSync } = await import('node:fs');
-    const real = realpathSync(args.baseline);
-    if (!real.toLowerCase().startsWith(tmpdir().toLowerCase()) || !/ui-guard-.*\.json$/i.test(real)) {
-      throw new Error('baseline must be a ui-guard report inside the system temp directory');
-    }
-    if (statSync(real).size > 20 * 1024 * 1024) throw new Error('baseline is too large');
-    let baseline;
-    try {
-      baseline = JSON.parse(readFileSync(real, 'utf8'));
-    } catch {
-      throw new Error('baseline is not a valid ui-guard report');
-    }
-    if (!baseline.url) throw new Error('baseline has no url');
-    if (toUrl(baseline.url) !== toUrl(args.url)) {
-      throw new Error(`baseline url mismatch: ${baseline.url} vs ${args.url}`);
-    }
     const { added, fixed, persisting, skipped } = compare(baseline.results, results);
     const scanError = results.find((r) => r.error);
     const pass = !scanError && added.length === 0 && persisting.length === 0 && skipped.length === 0;
@@ -261,6 +278,18 @@ async function callTool(name, args, signal = null) {
 
 export function serveMcp() {
   const send = (obj) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...obj }) + '\n');
+  // Remove stale reports from previous MCP sessions; keep the last 24h so a
+  // baseline handed to a long-running agent remains valid.
+  try {
+    const now = Date.now();
+    for (const name of readdirSync(tmpdir())) {
+      if (!/^ui-guard-.*\.json$/i.test(name)) continue;
+      const file = join(tmpdir(), name);
+      try {
+        if (now - statSync(file).mtimeMs > 24 * 60 * 60 * 1000) unlinkSync(file);
+      } catch { /* best effort */ }
+    }
+  } catch { /* tmpdir unavailable */ }
   const rl = createInterface({ input: process.stdin });
   // Serial queue: concurrent tools/call must not spawn unbounded Chromium runs.
   const activeCalls = new Map();
@@ -322,10 +351,14 @@ export function serveMcp() {
                 text: JSON.stringify({
                   tool: 'ui_probe',
                   schemaVersion: 1,
+                  note: 'Evidence only; measurement failed.',
+                  url: msg.params?.arguments?.url,
+                  viewports: msg.params?.arguments?.viewports ?? [],
                   abstain: true,
                   candidates: [],
                   measured: [],
                   limitations: [err.message],
+                  reportPath: null,
                 }),
               }],
               isError: true,

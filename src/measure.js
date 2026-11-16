@@ -134,14 +134,16 @@ export function measure() {
   function backgroundsOf(el) {
     for (let n = el; n; n = n.parentElement) {
       const cs = getComputedStyle(n);
-      // Gradients are often masked by cards/images, so computed stop colors are
-      // not the visible background. Keep contrast checks on solid colors only.
-      if (cs.backgroundImage !== 'none') return null;
       const c = parseRgb(cs.backgroundColor);
+      // Solid color wins even when an image is also declared: the color is the
+      // real backdrop if the image fails or is removed.
+      if (c && c.a >= 0.95) return [c];
       // A translucent color layer cannot be composited reliably: skip instead
       // of reaching a far ancestor and guessing the visible color.
       if (c && c.a > 0 && c.a < 0.95) return null;
-      if (c && c.a >= 0.95) return [c];
+      // Gradients are often masked by cards/images, so computed stop colors are
+      // not the visible background. Keep contrast checks on solid colors only.
+      if (cs.backgroundImage !== 'none') return null;
     }
     // A sibling <img>/<video>/<canvas> can be the actual backdrop while the
     // ancestors are transparent. Sampling the text center avoids a white
@@ -338,9 +340,9 @@ export function measure() {
       const scrollY = /(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 1;
       if (!scrollX && !scrollY) continue;
       const cr = n.getBoundingClientRect();
-      // 部分被裁也算“滚动可达”，避免横向导航在中间宽度报 partial 噪声。
-      const inside = r.left >= cr.left - 1 && r.right <= cr.right + 1 && r.top >= cr.top - 1 && r.bottom <= cr.bottom + 1;
-      if (!inside) return true;
+      // 只有完全在滚动容器外才视为滚动可达；部分可见仍要检查是否被遮挡。
+      const outside = r.right <= cr.left + EPS || r.left >= cr.right - EPS || r.bottom <= cr.top + EPS || r.top >= cr.bottom - EPS;
+      if (outside) return true;
     }
     return false;
   }
@@ -359,7 +361,9 @@ export function measure() {
     if (points.length === 0) continue; // off-screen: covered by H1/H3
     // A sticky header covers content only until the page is scrolled; unlike a
     // fixed overlay this is reachable, so those sample points are not "covered".
+    const pageScrollable = document.documentElement.scrollHeight > vh + EPS;
     const underStickyHeader = (node) => {
+      if (!pageScrollable) return false;
       for (let n = node; n; n = n.parentElement) {
         if (getComputedStyle(n).position !== 'sticky') continue;
         const nr = n.getBoundingClientRect();
@@ -493,42 +497,34 @@ export function measure() {
     }
   }
 
-  // ---- S2: sibling buttons with misaligned vertical centers ----
-  const byParent = new Map();
-  for (const el of interactive) {
-    if (!el.matches('button, [role="button"]')) continue;
-    const list = byParent.get(el.parentElement) || [];
-    list.push(el);
-    byParent.set(el.parentElement, list);
-  }
-  for (const group of byParent.values()) {
-    if (group.length < 2) continue;
-    // Split wrapped rows: a button on the next line is not a misaligned sibling.
-    const rows = [];
-    for (const el of group) {
-      const r = el.getBoundingClientRect();
-      const row = rows.find((x) => {
-        const overlap = Math.min(r.bottom, x.bottom) - Math.max(r.top, x.top);
-        return overlap > Math.min(r.height, x.bottom - x.top) * 0.5;
-      });
-      if (row) {
-        row.items.push(el);
-      } else {
-        // Keep the first row's bounds; expanding them lets a later wrapped row
-        // absorb further rows and produces cross-row S2 false positives.
-        rows.push({ top: r.top, bottom: r.bottom, items: [el] });
-      }
+  // ---- S2: same-visual-row buttons with misaligned vertical centers ----
+  // Frameworks wrap buttons in slots/spans, so grouping by direct parent misses
+  // the common case. Cluster by vertical overlap instead; wrapped rows stay apart.
+  const buttonRects = interactive
+    .filter((el) => el.matches('button, [role="button"]'))
+    .map((el) => ({ el, r: el.getBoundingClientRect() }))
+    .filter(({ r }) => r.width > 0 && r.height > 0);
+  const rows = [];
+  for (const item of buttonRects) {
+    const row = rows.find((x) => {
+      const overlap = Math.min(item.r.bottom, x.bottom) - Math.max(item.r.top, x.top);
+      return overlap > Math.min(item.r.height, x.bottom - x.top) * 0.5;
+    });
+    if (row) {
+      row.items.push(item.el);
+    } else {
+      rows.push({ top: item.r.top, bottom: item.r.bottom, items: [item.el] });
     }
-    for (const row of rows) {
-      if (row.items.length < 2) continue;
-      const centers = row.items.map((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top + r.height / 2;
-      });
-      const spread = Math.max(...centers) - Math.min(...centers);
-      if (spread > 6 && spread < 100) {
-        report('S2', 'warn', row.items[0], `${row.items.length} sibling buttons on one row, center spread ${Math.round(spread)}px`);
-      }
+  }
+  for (const row of rows) {
+    if (row.items.length < 2) continue;
+    const centers = row.items.map((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top + r.height / 2;
+    });
+    const spread = Math.max(...centers) - Math.min(...centers);
+    if (spread > 6 && spread < 100) {
+      report('S2', 'warn', row.items[0], `${row.items.length} buttons on one visual row, center spread ${Math.round(spread)}px`);
     }
   }
 

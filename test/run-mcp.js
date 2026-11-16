@@ -12,6 +12,7 @@ const child = spawn(process.execPath, ['bin/ui-guard.js', 'mcp'], {
 
 let buffer = '';
 const pending = new Map();
+const allMessages = [];
 const reportPaths = [];
 let checks = 0;
 let failed = 0;
@@ -30,6 +31,7 @@ child.stdout.on('data', (chunk) => {
     buffer = buffer.slice(idx + 1);
     if (!line) continue;
     const msg = JSON.parse(line);
+    allMessages.push(msg);
     if (msg.id !== undefined && pending.has(msg.id)) {
       pending.get(msg.id)(msg);
       pending.delete(msg.id);
@@ -43,6 +45,8 @@ function rpc(id, method, params) {
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
   });
 }
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function check(pass, label, details) {
   checks++;
@@ -105,6 +109,23 @@ try {
   let failedProbeJson = null;
   try { failedProbeJson = JSON.parse(failedProbeText); } catch { failedProbeJson = null; }
   check(failedProbeJson?.abstain === true && Array.isArray(failedProbeJson?.limitations) && failedProbeJson.limitations.length > 0, 'ui_probe failure still returns JSON abstain contract', failedProbeText);
+  check(typeof failedProbeJson?.url === 'string', 'ui_probe failure keeps url field', failedProbeText);
+
+  const outsideBaseline = await rpc(10, 'tools/call', { name: 'ui_verify', arguments: { url: popoverUrl, baseline: resolve('README.md'), viewports: [375] } });
+  check(outsideBaseline.error?.code === -32602, 'baseline outside tmpdir is rejected before scanning', JSON.stringify(outsideBaseline));
+
+  child.stdin.write('{bad json\n');
+  await sleep(250);
+  check(allMessages.some((m) => m.error?.code === -32700), 'malformed JSON returns -32700', JSON.stringify(allMessages.slice(-2)));
+
+  const slowUrl = pathToFileURL(resolve('fixtures', 'broken-perf.html')).href;
+  rpc(11, 'tools/call', { name: 'ui_scan', arguments: { url: slowUrl, viewports: [375, 768, 1280], perf: true } });
+  await sleep(200);
+  child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 11 } }) + '\n');
+  await sleep(1800);
+  check(!allMessages.some((m) => m.id === 11), 'cancelled scan does not send a response');
+  const pong = await rpc(12, 'ping', {});
+  check(Boolean(pong.result), 'server still responds after cancellation', JSON.stringify(pong));
 } finally {
   clearTimeout(timeout);
   child.kill();

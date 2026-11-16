@@ -1,12 +1,12 @@
 {
   "real-001": {
     "type": "raw",
-    "file": "P1-register.json",
+    "file": "P1-_login.json",
     "selector": "div.login > div.login-panel > div.login-header > p.login-desc"
   },
   "real-002": {
     "type": "raw",
-    "file": "P1-register.json",
+    "file": "P1-_login.json",
     "selector": "div.login > div.login-panel > div.login-divider > span"
   },
   "real-003": {

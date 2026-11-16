@@ -1,6 +1,6 @@
 {
   "name": "ui-guard",
-  "version": "0.0.3",
+  "version": "0.0.40",
   "private": true,
   "description": "Deterministic layout acceptance checks for agent-generated frontends (feasibility demo)",
   "type": "module",
@@ -9,7 +9,9 @@
   },
   "scripts": {
     "scan": "node bin/ui-guard.js",
-    "test": "node test/run-fixtures.js",
+    "test": "node test/run-fixtures.js && node test/run-mcp.js",
+    "test:fixtures": "node test/run-fixtures.js",
+    "test:mcp": "node test/run-mcp.js",
     "eval": "node test/evaluate.js"
   },
   "dependencies": {

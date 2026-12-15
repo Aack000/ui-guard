@@ -384,5 +384,55 @@
       "S7",
       "S8"
     ]
+  },
+  "broken-dialog-overflow.html": {
+    "errorsAt": {
+      "375": [
+        "H3"
+      ],
+      "1280": []
+    },
+    "noWarns": [
+      "S2",
+      "S3",
+      "S5",
+      "S6",
+      "S7"
+    ]
+  },
+  "modal-s2.html": {
+    "errorsAt": {
+      "375": [],
+      "1280": []
+    },
+    "noWarns": [
+      "H3",
+      "H4",
+      "H5",
+      "S2",
+      "S3",
+      "S5",
+      "S6",
+      "S7"
+    ]
+  },
+  "ellipsis-tooltip.html": {
+    "errorsAt": {
+      "375": [],
+      "1280": []
+    },
+    "warns": [
+      "S6"
+    ],
+    "warnCounts": {
+      "S6": 1
+    },
+    "noWarns": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7"
+    ]
   }
 }

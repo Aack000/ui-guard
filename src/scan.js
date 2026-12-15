@@ -34,7 +34,14 @@ export async function scan(url, {
   try {
     for (const width of viewports) {
       if (signal?.aborted) throw abortError();
-      const page = await browser.newPage({ viewport: { width, height } });
+      let page;
+      try {
+        page = await browser.newPage({ viewport: { width, height } });
+      } catch (err) {
+        if (signal?.aborted) throw abortError();
+        throw err;
+      }
+      if (signal?.aborted) throw abortError();
       const states = [{ name: 'baseline' }, ...actions.map((a) => ({ name: `${a.type}:${a.selector}`, action: a }))];
       try {
         await page.goto(url, { waitUntil: 'load', timeout });
@@ -80,6 +87,7 @@ export async function scan(url, {
           }
         }
       } catch (err) {
+        if (signal?.aborted) throw abortError();
         results.push({ viewport: width, state: 'baseline', findings: [], error: `navigation failed: ${err.message.split('\n')[0]}` });
       } finally {
         await page.close().catch(() => {});

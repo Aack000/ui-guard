@@ -106,5 +106,70 @@
   "real-107": {
     "type": "scan",
     "note": "state measured; expected finding absent"
+  },
+  "real-023": {
+    "type": "raw",
+    "file": "P1-oa-dashboard.json",
+    "selector": "div.dashboard > div.ai-card > div.ai-actions > button.el-button"
+  },
+  "real-024": {
+    "type": "raw",
+    "file": "P1-oa-dashboard.json",
+    "selector": "div.stat-grid > div.stat-card > div.stat-body > span.stat-label"
+  },
+  "real-025": {
+    "type": "raw",
+    "file": "P1-oa-dashboard.json",
+    "selector": "div.dashboard > div.ai-card > div.ai-header > span.ai-title"
+  },
+  "real-026": {
+    "type": "raw",
+    "file": "P1-oa-dashboard.json",
+    "selector": "div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer"
+  },
+  "real-027": {
+    "type": "raw",
+    "file": "P1-oa-dashboard.json",
+    "selector": "div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer"
+  },
+  "real-028": {
+    "type": "raw",
+    "file": "P1-oa-dashboard.json",
+    "selector": "main.layout-main > div.dashboard > div.greeting > p.greeting-date"
+  },
+  "real-029": {
+    "type": "raw",
+    "file": "P1-oa-leave.json",
+    "selector": "main.layout-main > div > div.el-overlay.el-modal-dialog > div.el-overlay-dialog"
+  },
+  "real-030": {
+    "type": "raw",
+    "file": "P1-oa-notice.json",
+    "selector": "main.layout-main > div > div.el-overlay.el-modal-dialog > div.el-overlay-dialog"
+  },
+  "real-031": {
+    "type": "raw",
+    "file": "P1-oa-task.json",
+    "selector": "main.layout-main > div > div.el-overlay.el-modal-dialog > div.el-overlay-dialog"
+  },
+  "real-108": {
+    "type": "raw",
+    "file": "P1-oa-task.json",
+    "selector": "div.cell.el-tooltip"
+  },
+  "real-109": {
+    "type": "raw",
+    "file": "P1-oa-notice.json",
+    "selector": "div.cell.el-tooltip"
+  },
+  "real-110": {
+    "type": "raw",
+    "file": "P1-oa-leave.json",
+    "selector": "div.toolbar > button.el-button.el-button--primary"
+  },
+  "real-111": {
+    "type": "raw",
+    "file": "P1-oa-notice.json",
+    "selector": "div.toolbar > button.el-button.el-button--primary"
   }
 }

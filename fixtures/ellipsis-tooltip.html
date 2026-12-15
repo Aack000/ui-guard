@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ellipsis — tooltip-backed truncation must NOT be flagged by S6</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+  .ellipsis { width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div id="tip-el" class="ellipsis el-tooltip">Element Plus 悬浮提示提供完整文本入口</div>
+<div id="described" class="ellipsis" aria-describedby="tip">通过 aria-describedby 关联完整说明文本</div>
+<span id="tip" hidden>完整说明文本</span>
+<div id="plain" class="ellipsis">没有 title 也没有提示入口的省略号文本</div>
+</body>
+</html>

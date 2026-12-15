@@ -1,7 +1,11 @@
 {
-  "generatedAt": "2026-11-16T04:01:03.925Z",
+  "generatedAt": "2026-12-15T11:53:13.600Z",
   "files": {
     "P1-_login.json": "058a2893d23c51b808b9c58140fbd06a68baefe2277d2187a65837f43330e55b",
+    "P1-oa-dashboard.json": "f7ceeb7e525a005a97f5dd6bd80896d7e6c9887ac7cea586dfb4f51c58ff2514",
+    "P1-oa-leave.json": "597ceb6146cc7ed2eb52b23db400c24cd46fea5f3a9646a9ba3866217ced87ea",
+    "P1-oa-notice.json": "cdeefcc631e9cb4f26edc6776983f9095a3037a9438ac546c72454357ebdbe5b",
+    "P1-oa-task.json": "7c7c9f90f4b7ae683bd6c2bd7079e8100dff32541296a4878c1abfbd999398d9",
     "P1-register.json": "479da92b25de7ad5427c48166ff62d93bf5190bf0f8736977e6a637100026683",
     "P2-_login.json": "818b7fb0cb1a83fc38ac9533ca5bd96373f88b941c084fed7f5883b5faf3e415",
     "P3-_.json": "c30bd2e97ff09d62bedbafa7ca2aaf23a4c088e997c1dc33ea887f0263e25c5b",

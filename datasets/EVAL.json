@@ -1,32 +1,31 @@
 {
   "labels": {
-    "real": 23,
+    "real": 36,
     "synthetic": 125,
-    "total": 148
+    "total": 161
   },
   "coverage": {
     "rawMissing": false,
-    "rawScopes": 26,
-    "evaluated": 141,
+    "rawScopes": 31,
+    "evaluated": 154,
     "uncovered": 0,
     "unmeasured": 0,
     "stale": 0,
     "unverifiedNegatives": 7,
     "realEvidence": {
-      "total": 23,
-      "raw": 16,
+      "total": 36,
+      "raw": 29,
       "scan": 7
     }
   },
   "metrics": {
     "real": {
-      "precision": null,
+      "precision": 1,
       "recall": 1,
-      "tp": 16,
+      "tp": 25,
       "fn": 0,
       "fp": 0,
-      "tn": 0,
-      "precisionNote": "no verified negatives; precision is not measurable"
+      "tn": 4
     },
     "synthetic": {
       "precision": 1,
@@ -38,43 +37,7 @@
     }
   },
   "byRule": {
-    "S5": {
-      "real": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 12,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 2
-      }
-    },
-    "S4": {
-      "real": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 2,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 1
-      }
-    },
-    "S6": {
+    "H1": {
       "real": {
         "precision": 1,
         "recall": 1,
@@ -92,29 +55,47 @@
         "tn": 1
       }
     },
-    "S2": {
+    "S4": {
       "real": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
+        "precision": 1,
+        "recall": 1,
+        "tp": 4,
         "fn": 0,
         "fp": 0,
         "tn": 0
       },
       "synthetic": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 30,
+        "precision": null,
+        "recall": null,
+        "tp": 0,
         "fn": 0,
         "fp": 0,
         "tn": 1
       }
     },
-    "H3": {
+    "S5": {
       "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 15,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "synthetic": {
         "precision": null,
         "recall": null,
         "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      }
+    },
+    "H3": {
+      "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 3,
         "fn": 0,
         "fp": 0,
         "tn": 0
@@ -126,6 +107,42 @@
         "fn": 0,
         "fp": 0,
         "tn": 2
+      }
+    },
+    "S6": {
+      "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "synthetic": {
+        "precision": null,
+        "recall": null,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      }
+    },
+    "S2": {
+      "real": {
+        "precision": null,
+        "recall": null,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "synthetic": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 30,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
       }
     },
     "H1c": {
@@ -236,24 +253,6 @@
         "tn": 3
       }
     },
-    "H1": {
-      "real": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 1
-      }
-    },
     "S8": {
       "real": {
         "precision": null,
@@ -291,10 +290,43 @@
       }
     }
   },
-  "unlabeledFindings": 29,
-  "duplicateUnlabeled": 28,
-  "newUnlabeled": 1,
+  "unlabeledFindings": 62,
+  "duplicateUnlabeled": 41,
+  "newUnlabeled": 21,
   "unlabeledFindingList": [
+    "P1@375 baseline H1 div.ai-card > div.ai-actions > button.el-button > span",
+    "P1@375 baseline H1 main.layout-main > div.dashboard > div.stat-grid > div.stat-card",
+    "P1@375 baseline H1 div.ai-actions > button.el-button > span > i.el-icon",
+    "P1@375 baseline S7 #el-id-7839-0",
+    "P1@1440 baseline S5 main.layout-main > div.dashboard > div.greeting > p.greeting-date",
+    "P1@1440 baseline S7 #el-id-1546-0",
+    "P1@375 baseline H4-partial #el-id-9985-7",
+    "P1@375 baseline S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@375 baseline S7 #el-id-9985-0",
+    "P1@375 click:.toolbar .el-button--primary S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@375 click:.toolbar .el-button--primary S7 #el-id-4551-0",
+    "P1@1440 baseline S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@1440 baseline S7 #el-id-5592-0",
+    "P1@1440 click:.toolbar .el-button--primary S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@1440 click:.toolbar .el-button--primary S7 #el-id-8531-0",
+    "P1@375 baseline S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@375 baseline S7 #el-id-7442-0",
+    "P1@375 click:.el-table__body tbody tr:first-child .el-button S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@375 click:.el-table__body tbody tr:first-child .el-button S7 #el-id-1064-0",
+    "P1@1440 baseline S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@1440 baseline S7 #el-id-5828-0",
+    "P1@1440 click:.el-table__body tbody tr:first-child .el-button S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@1440 click:.el-table__body tbody tr:first-child .el-button S7 #el-id-9406-0",
+    "P1@375 baseline H4-partial #tab-my",
+    "P1@375 baseline H4-partial #el-id-6024-7",
+    "P1@375 baseline S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@375 baseline S7 #el-id-6024-0",
+    "P1@375 click:.toolbar .el-button--primary S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@375 click:.toolbar .el-button--primary S7 #el-id-4463-0",
+    "P1@1440 baseline S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@1440 baseline S7 #el-id-5228-0",
+    "P1@1440 click:.toolbar .el-button--primary S5 div.layout-body > aside.layout-aside > div.sidebar > div.sidebar-footer",
+    "P1@1440 click:.toolbar .el-button--primary S7 #el-id-7804-0",
     "P1@375 click:register S5 div.login > div.login-panel > div.login-header > p.login-desc",
     "P1@375 click:register S5 div.login > div.login-panel > div.login-divider > span",
     "P1@1280 baseline S5 div.login > div.login-panel > div.login-header > p.login-desc",
@@ -327,7 +359,7 @@
   ],
   "evidenceIssues": [],
   "manifest": {
-    "files": 13,
+    "files": 17,
     "missing": [],
     "mismatched": []
   },

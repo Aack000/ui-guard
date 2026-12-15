@@ -6,3 +6,4 @@ datasets/raw/
 shots/
 .DS_Store
 Thumbs.db
+.codebuddy/

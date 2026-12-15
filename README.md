@@ -11,16 +11,16 @@
 | 硬错误 | H1 | 页面级水平溢出 | 排除横向滚动容器与 fixed 浮层 |
 | 硬错误 | H1c | 文本横向裁剪（无省略号） | 只查直接文本；`ellipsis`、`sr-only`（1px 裁剪）豁免 |
 | 硬错误 | H2 | 文本纵向裁剪 | `line-clamp` / `ellipsis` 豁免；`sr-only` 豁免 |
-| 硬错误 | H3 | fixed 浮层越出视口 | 纯装饰、`aria-hidden` / `inert`、`data-state=closed`、`pointer-events:none` 豁免 |
+| 硬错误 | H3 | fixed 浮层越出视口 / 模态内容横向溢出 | 纯装饰、`aria-hidden` / `inert`、`data-state=closed`、`pointer-events:none` 豁免；`role=dialog` 外壳比较 `scrollWidth` 与视口 |
 | 硬错误 | H4 | 可交互元素被完全遮挡、点不到 | 命中测试取栈顶；模态只查内部；滚动容器 / sticky 头 / disabled（含 `fieldset` 与祖先 `aria-disabled`）豁免 |
 | 疑似 | H4-partial | 部分采样点被遮挡 | warn，不作为交付阻塞 |
 | 硬错误 | H5 | 可交互元素互相重叠 | 只算可交互；父子包含 / 模态 / disabled 豁免；30% 面积阈值 |
 | 疑似 | S1 | 字体声明了但加载失败 | `document.fonts` 状态 |
-| 疑似 | S2 | 同排按钮垂直中心不齐 | 只查同父按钮组 |
+| 疑似 | S2 | 同排按钮垂直中心不齐 | 按垂直重叠聚成视觉行（不要求同父）；模态打开时只查模态内部 |
 | 疑似 | S3 | 非交互文本互相重叠 | 模态打开时只查模态内部；fixed/sticky 浮层豁免 |
 | 疑似 | S4 | 文本被挤成单字竖排 | 排除 `writing-mode: vertical-*` |
 | 疑似 | S5 | 文本对比度低于 WCAG AA（4.5:1 / 大字 3:1） | 只算纯色背景；渐变/图片、透明文字、`sr-only` 跳过 |
-| 疑似 | S6 | 省略号截断但没有 `title` / `aria-label` | 只查确实溢出且无完整文本入口的元素 |
+| 疑似 | S6 | 省略号截断但没有 `title` / `aria-label` | 只查确实溢出且无完整文本入口的元素；`aria-describedby`、tooltip 触发元素（`.el-tooltip` / `.el-tooltip__trigger`）豁免 |
 | 疑似 | S7 | 触控目标小于 24×24（WCAG 2.5.8） | 禁用控件、视口外、inline 链接、checkbox 的关联 label 豁免 |
 | 疑似 | S8 | hash 锚点被吸顶 / 固定头部遮住 | 有 `scroll-margin-top` 时不报 |
 | 性能 | P1 | 帧率 < 45 或长任务过多（`--perf` 开启） | 只采样一次，1.2 秒 |
@@ -76,14 +76,14 @@ claude mcp add -s user ui-guard -- node <绝对路径>/bin/ui-guard.js mcp
 ## 测试
 
 ```bash
-npm test                 # 141 项：多视口断言 + 交互状态 + 回归对比 + 新规则；末尾自动跑 MCP
-npm run eval             # 真实 23 + 合成 125 条标签的命中 / 误报 / 覆盖评估
+npm test                 # 187 项：多视口断言 + 交互状态 + 回归对比 + 新规则；末尾自动跑 MCP
+npm run eval             # 真实 36 + 合成 125 条标签的命中 / 误报 / 覆盖评估
 node test/run-mcp.js     # MCP stdio 端到端（17 项：取消/坏 JSON/baseline 安全）
 ```
 
-fixtures 覆盖：正常页的刻意设计（badge 重叠、省略号、line-clamp、横向滚动、关闭态抽屉、装饰光晕、竖排文字、模态背景、sr-only、fieldset disabled、透明渐变文字、transform 关闭抽屉）、各类硬错误、交互打开态、启动遮罩、低对比度、长任务。
+fixtures 覆盖：正常页的刻意设计（badge 重叠、省略号、line-clamp、横向滚动、关闭态抽屉、装饰光晕、竖排文字、模态背景、sr-only、fieldset disabled、透明渐变文字、transform 关闭抽屉、tooltip 省略号、模态内按钮行）、各类硬错误（含固定外壳内 dialog 溢出）、交互打开态、启动遮罩、低对比度、长任务。
 
-标签：`datasets/labels.jsonl`（真实 23 条）、`datasets/labels-synthetic.jsonl`（合成 125 条）、`datasets/evidence.json`；原始扫描报告在 `datasets/raw/`（本地，不提交），`datasets/raw-manifest.json` 记录文件 sha256；登录态截图在 `shots/`（本地，不提交）。
+标签：`datasets/labels.jsonl`（真实 36 条）、`datasets/labels-synthetic.jsonl`（合成 125 条）、`datasets/evidence.json`；原始扫描报告在 `datasets/raw/`（本地，不提交），`datasets/raw-manifest.json` 记录文件 sha256；登录态截图在 `shots/`（本地，不提交）。
 
 ## 设计原则
 

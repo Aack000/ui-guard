@@ -1,8 +1,25 @@
 # ui-guard 可行性验证报告
 
-日期：2026-11-16 · 版本：v0.0.40（demo） · 结论：**可行，建议进入下一阶段**
+日期：2026-12-15 · 版本：v0.0.41（demo） · 结论：**可行，建议进入下一阶段**
 
-## 最新结果（2026-11-16，v0.0.40）
+## 最新结果（2026-12-15，v0.0.41）
+
+登录态 OA 页面（P1，Vue 3 + Element Plus）连续扫描，补齐移动端弹窗与 Element Plus 表格组件带来的 3 处误报/漏报：
+
+- **样本与范围**：P1 OA 路由 `dashboard / task / notice / leave`，视口 375 / 1440，状态 baseline + 打开弹窗（任务创建、公告详情、请假申请）。只读扫描，未改被扫描项目代码；截图本地存 `shots/oa-*`，原始报告本地存 `datasets/raw/P1-oa-*.json`（不提交）。
+- **真阳性（硬错误）**：
+  - dashboard@375 H1：文档 526px > 375px，统计卡与 AI 卡片右侧被裁切（截图核对）；S4 ×2：统计标签 26px/3 字、AI 标题 27px/5 字竖排（截图核对）。
+  - task / notice / leave@375 打开弹窗 H3 ×3：`.el-overlay-dialog` 外壳 480px > 375px，提交/关闭按钮完全在视口外（截图核对）。
+- **真阳性（疑似）**：S5 侧边栏页脚 2.25:1（375/1440）、欢迎日期 2.37:1；H4-partial 搜索输入框在 375 被卡片右缘裁掉（3/4 采样点不可命中，`#el-id-*` 动态 id 不入标签）；S7 顶栏用户触发器 87×17。
+- **误报修复**：
+  - **S6**：Element Plus 表格省略号单元格是 `div.cell.el-tooltip`，1440 hover 实测 tooltip 显示完整文本；新增 `.el-tooltip` / `.el-tooltip__trigger` 与 `aria-describedby` 豁免；新增 `ellipsis-tooltip.html`（仅无提示入口的省略号报 1 条）。task/notice/leave 的 S6 误报全部消失。
+  - **S2**：弹窗打开时背景 toolbar 按钮被与弹窗关闭按钮拼成同一视觉行（leave/notice@375 click）；S2 现在与 H4/H5 一致只检查活动模态内部；新增 `modal-s2.html`。曾尝试叠加“仅视口内按钮”过滤，导致 `labels-suite` 的 S2 期望从 14 掉到 5，已回退该过滤，避免回归。
+- **漏报修复**：H3 新增模态外壳横向溢出检查（`role=dialog` / `aria-modal=true` 且 `scrollWidth > clientWidth`），此前固定外壳铺满视口导致内部 480px 弹窗被漏报；新增 `broken-dialog-overflow.html`（窄视口报 H3、宽视口通过）。
+- **取消路径修复**：MCP 取消发生在 `browser.newPage` 或导航阶段时，浏览器关闭错误曾以普通错误回包；现统一映射为 AbortError 并静默丢弃，MCP 取消测试恢复确定性通过。
+- **标签与评估**：`labels.jsonl` 追加 13 条（9 真阳性 + 4 验证负样本：2 条 S6 tooltip 豁免、2 条 S2 模态背景豁免，`expectsAbsent: true`）；真实标签 36 条，**TP 25 / TN 4 / FP 0 / FN 0**，precision 1.0 / recall 1.0（仍有 7 条历史负样本未验证存在性）；合成 TP 105 / TN 20。`raw-manifest.json` 更新为 17 个原始报告。
+- **回归**：fixtures **187/187**、MCP **17/17**；未新增规则，仅修既有规则误报/漏报。
+
+## 上一阶段结果（2026-11-16，v0.0.40）
 
 全修 review 中的可程序化问题：
 

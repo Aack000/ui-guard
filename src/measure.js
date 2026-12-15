@@ -268,12 +268,16 @@ export function measure() {
     }
 
     // ---- S6: ellipsis truncation without an accessible full text ----
+    // Tooltip-backed truncation (Element Plus .el-tooltip / .el-tooltip__trigger)
+    // and aria-describedby expose the full text, so the CSS ellipsis is intentional.
     if (
       hasDirectText &&
       cs.textOverflow === 'ellipsis' &&
       el.scrollWidth > el.clientWidth + EPS &&
       !el.getAttribute('title') &&
-      !el.getAttribute('aria-label')
+      !el.getAttribute('aria-label') &&
+      !el.getAttribute('aria-describedby') &&
+      !el.closest('.el-tooltip, .el-tooltip__trigger')
     ) {
       report('S6', 'warn', el, `text truncated with ellipsis but no title/aria-label (${el.scrollWidth}px > ${el.clientWidth}px)`);
     }
@@ -295,7 +299,12 @@ export function measure() {
       if (r.right > vw + EPS) out.push('right');
       if (r.top < -EPS) out.push('top');
       if (r.bottom > vh + EPS) out.push('bottom');
-      if (out.length > 0) {
+      // A fixed modal shell often spans the viewport while its inner dialog is
+      // wider (e.g. Element Plus overlay-dialog + fixed-width el-dialog). The
+      // shell rect fits, so compare scrollWidth against the viewport too.
+      const isDialog = el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true';
+      const dialogOverflow = isDialog && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + EPS;
+      if (out.length > 0 || dialogOverflow) {
         // H4 skips elements whose sample points all fall outside the viewport,
         // so a dialog pushed off-screen would hide its buttons from every rule.
         // Surface that consequence here where the container is already failing.
@@ -306,7 +315,10 @@ export function measure() {
         const suffix = unreachable > 0
           ? ` — ${unreachable} interactive element(s) entirely outside the viewport`
           : '';
-        report('H3', 'error', el, `fixed element escapes viewport on: ${out.join(', ')}${suffix}`);
+        const detail = out.length > 0
+          ? `fixed element escapes viewport on: ${out.join(', ')}`
+          : `dialog content overflows horizontally (${el.scrollWidth}px > viewport ${vw}px)`;
+        report('H3', 'error', el, `${detail}${suffix}`);
       }
       }
     }
@@ -500,7 +512,7 @@ export function measure() {
   // ---- S2: same-visual-row buttons with misaligned vertical centers ----
   // Frameworks wrap buttons in slots/spans, so grouping by direct parent misses
   // the common case. Cluster by vertical overlap instead; wrapped rows stay apart.
-  const buttonRects = interactive
+  const buttonRects = (modal ? interactive.filter((el) => modal.contains(el)) : interactive)
     .filter((el) => el.matches('button, [role="button"]'))
     .map((el) => ({ el, r: el.getBoundingClientRect() }))
     .filter(({ r }) => r.width > 0 && r.height > 0);

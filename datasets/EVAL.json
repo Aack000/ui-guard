@@ -1,20 +1,20 @@
 {
   "labels": {
-    "real": 36,
+    "real": 50,
     "synthetic": 125,
-    "total": 161
+    "total": 175
   },
   "coverage": {
     "rawMissing": false,
-    "rawScopes": 31,
-    "evaluated": 154,
+    "rawScopes": 41,
+    "evaluated": 168,
     "uncovered": 0,
     "unmeasured": 0,
     "stale": 0,
     "unverifiedNegatives": 7,
     "realEvidence": {
-      "total": 36,
-      "raw": 29,
+      "total": 50,
+      "raw": 43,
       "scan": 7
     }
   },
@@ -22,10 +22,10 @@
     "real": {
       "precision": 1,
       "recall": 1,
-      "tp": 25,
+      "tp": 36,
       "fn": 0,
       "fp": 0,
-      "tn": 4
+      "tn": 7
     },
     "synthetic": {
       "precision": 1,
@@ -59,7 +59,7 @@
       "real": {
         "precision": 1,
         "recall": 1,
-        "tp": 4,
+        "tp": 5,
         "fn": 0,
         "fp": 0,
         "tn": 0
@@ -77,7 +77,7 @@
       "real": {
         "precision": 1,
         "recall": 1,
-        "tp": 15,
+        "tp": 19,
         "fn": 0,
         "fp": 0,
         "tn": 0
@@ -95,7 +95,7 @@
       "real": {
         "precision": 1,
         "recall": 1,
-        "tp": 3,
+        "tp": 4,
         "fn": 0,
         "fp": 0,
         "tn": 0
@@ -109,11 +109,65 @@
         "tn": 2
       }
     },
-    "S6": {
+    "H1c": {
+      "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 3,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "synthetic": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 10,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      }
+    },
+    "S3": {
       "real": {
         "precision": 1,
         "recall": 1,
         "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "synthetic": {
+        "precision": null,
+        "recall": null,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      }
+    },
+    "H4-partial": {
+      "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "synthetic": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 10,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      }
+    },
+    "S6": {
+      "real": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 2,
         "fn": 0,
         "fp": 0,
         "tn": 2
@@ -125,6 +179,24 @@
         "fn": 0,
         "fp": 0,
         "tn": 1
+      }
+    },
+    "H4": {
+      "real": {
+        "precision": null,
+        "recall": null,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "synthetic": {
+        "precision": 1,
+        "recall": 1,
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 3
       }
     },
     "S2": {
@@ -143,42 +215,6 @@
         "fn": 0,
         "fp": 0,
         "tn": 1
-      }
-    },
-    "H1c": {
-      "real": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 1,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 10,
-        "fn": 0,
-        "fp": 0,
-        "tn": 2
-      }
-    },
-    "H4": {
-      "real": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 20,
-        "fn": 0,
-        "fp": 0,
-        "tn": 3
       }
     },
     "H5": {
@@ -217,24 +253,6 @@
         "tn": 1
       }
     },
-    "H4-partial": {
-      "real": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": 1,
-        "recall": 1,
-        "tp": 10,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      }
-    },
     "S7": {
       "real": {
         "precision": null,
@@ -270,29 +288,11 @@
         "fp": 0,
         "tn": 1
       }
-    },
-    "S3": {
-      "real": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 0
-      },
-      "synthetic": {
-        "precision": null,
-        "recall": null,
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "tn": 1
-      }
     }
   },
-  "unlabeledFindings": 62,
-  "duplicateUnlabeled": 41,
-  "newUnlabeled": 21,
+  "unlabeledFindings": 272,
+  "duplicateUnlabeled": 82,
+  "newUnlabeled": 190,
   "unlabeledFindingList": [
     "P1@375 baseline H1 div.ai-card > div.ai-actions > button.el-button > span",
     "P1@375 baseline H1 main.layout-main > div.dashboard > div.stat-grid > div.stat-card",
@@ -353,13 +353,223 @@
     "P3@375 products S4 header.el-header.navbar > div.navbar-content > div.logo > span",
     "P3@375 baseline S5 div.login-container.teacher-theme > div.login-card > div.login-footer > p",
     "P3@1280 baseline S5 div.login-container.teacher-theme > div.login-card > div.login-footer > p",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 div.el-select__wrapper.is-filterable > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content",
+    "P4@1440 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 click:button:has-text(\"审核\") S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 click:button:has-text(\"审核\") S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 click:button:has-text(\"审核\") S5 div.el-select__wrapper.is-filterable > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 click:button:has-text(\"审核\") S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"审核\") S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"审核\") S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"审核\") S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 click:button:has-text(\"审核\") S5 div.el-form-item__content > div.el-radio-group > label.el-radio.is-checked > span.el-radio__label",
+    "P4@1440 click:button:has-text(\"审核\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 click:button:has-text(\"审核\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline H1c div.admin-layout > main.main-content > header.top-header > div.user-actions",
+    "P4@375 baseline H4-partial form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@375 baseline S5 div.el-select__wrapper.is-filterable > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@375 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content",
+    "P4@375 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 div.el-select__wrapper.is-filterable > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_7.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content",
+    "P4@1440 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S3 div.el-card.is-hover-shadow > div.el-card__body > div.stat-content > div.stat-label",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@375 baseline S4 div.el-card.is-hover-shadow > div.el-card__body > div.action-info > h4",
+    "P4@375 baseline S4 div.el-card.is-hover-shadow > div.el-card__body > div.action-info > p",
+    "P4@375 baseline S4 div.page-container > div.dashboard-home > div.section-header > div.section-title",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline H1c div.admin-layout > main.main-content > header.top-header > div.user-actions",
+    "P4@375 baseline H4-partial form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button",
+    "P4@375 baseline H4-partial form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button.el-button--primary",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 td.el-table_1_column_5.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_7.is-center > div.cell > button.el-button.el-button--danger > span",
+    "P4@375 baseline S5 div.pagination > div.el-pagination > ul.el-pager > li.is-active.number",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 td.el-table_1_column_5.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_7.is-center > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 baseline S5 div.pagination > div.el-pagination > ul.el-pager > li.is-active.number",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 click:button:has-text(\"新增部门\") S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 click:button:has-text(\"新增部门\") S5 td.el-table_1_column_5.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增部门\") S5 td.el-table_1_column_7.is-center > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 click:button:has-text(\"新增部门\") S5 div.pagination > div.el-pagination > ul.el-pager > li.is-active.number",
+    "P4@1440 click:button:has-text(\"新增部门\") S5 div.el-form-item__content > div.el-radio-group > label.el-radio.is-checked > span.el-radio__label",
+    "P4@1440 click:button:has-text(\"新增部门\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 click:button:has-text(\"新增部门\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--success > span",
+    "P4@1440 baseline S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--success > span",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 click:button:has-text(\"新增公告\") S5 div.el-form-item__content > div.el-radio-group > label.el-radio.is-checked > span.el-radio__label",
+    "P4@1440 click:button:has-text(\"新增公告\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 click:button:has-text(\"新增公告\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline H1c div.admin-layout > main.main-content > header.top-header > div.user-actions",
+    "P4@375 baseline H4-partial form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button",
+    "P4@375 baseline H4-partial form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button.el-button--primary",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@375 baseline S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--success > span",
+    "P4@375 baseline S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@375 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_3.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_4.el-table__cell > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--success > span",
+    "P4@1440 baseline S5 td.el-table_1_column_6.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline H1c div.admin-layout > main.main-content > header.top-header > div.user-actions",
+    "P4@375 baseline H4-partial div.el-card.is-never-shadow > div.el-card__body > div.form-actions > button.el-button.el-button--primary",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 click:button:has-text(\"发布新任务\") S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 click:button:has-text(\"发布新任务\") S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"发布新任务\") S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"发布新任务\") S5 span.el-input__suffix > span.el-input__suffix-inner > span.el-input__count > span.el-input__count-inner",
+    "P4@1440 click:button:has-text(\"发布新任务\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 click:button:has-text(\"发布新任务\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline H1c div.admin-layout > main.main-content > header.top-header > div.user-actions",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@375 baseline S4 div.page-container > div.task-manage > div.page-header > h2.page-title",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_4.is-center > div.cell > span.el-tag.el-tag--info > span.el-tag__content",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@375 baseline H1c div.admin-layout > main.main-content > header.top-header > div.user-actions",
+    "P4@375 baseline H4-partial form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button.el-button--primary",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@375 baseline S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@375 baseline S5 td.el-table_1_column_9.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@375 baseline S5 td.el-table_1_column_9.el-table-fixed-column--right > div.cell > button.el-button.el-button--warning > span",
+    "P4@375 baseline S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@375 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@375 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@375 baseline S4 div.user-actions > div.el-dropdown > span.el-dropdown-link.el-tooltip__trigger > span.username",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 baseline S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 baseline S5 td.el-table_1_column_9.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 baseline S5 td.el-table_1_column_9.el-table-fixed-column--right > div.cell > button.el-button.el-button--warning > span",
+    "P4@1440 baseline S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@1440 baseline S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 baseline S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 div.user-actions > div.notification-bell > div.el-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 div.el-select__wrapper.el-tooltip__trigger > div.el-select__selection > div.el-select__selected-item.el-select__placeholder > span",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--success > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 td.el-table_1_column_9.el-table-fixed-column--right > div.cell > button.el-button.el-button--danger > span",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 td.el-table_1_column_9.el-table-fixed-column--right > div.cell > button.el-button.el-button--warning > span",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--warning > span.el-tag__content",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 div.pagination > div.el-pagination.is-background > ul.el-pager > li.is-active.number",
+    "P4@1440 click:button:has-text(\"新增用户\") S5 div.el-form-item__content > div.el-radio-group > label.el-radio.is-checked > span.el-radio__label",
+    "P4@1440 click:button:has-text(\"新增用户\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner.is-link",
+    "P4@1440 click:button:has-text(\"新增用户\") S7 div.breadcrumb > div.el-breadcrumb > span.el-breadcrumb__item > span.el-breadcrumb__inner",
     "P4@1280 baseline S5 div.login-container.teacher-theme > div.login-card > div.login-footer > p",
     "P4@375 click:login S5 div.login-container.teacher-theme > div.login-card > div.login-footer > p",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 div.el-tabs__nav-scroll > div.el-tabs__nav.is-top > div.el-tabs__item.is-top > span.count-tag",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.el-tabs__nav-scroll > div.el-tabs__nav.is-top > div.el-tabs__item.is-top > span.count-tag",
+    "P4@1440 baseline S7 tr > th.el-table_1_column_6.is-leaf > div.cell > button.caret-wrapper",
+    "P4@375 baseline H1c div.content-wrapper > div.dashboard-container > div.main-grid > div.right-col",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 click:.notice-item-compact H1c div.content-wrapper > div.dashboard-container > div.main-grid > div.left-col",
+    "P4@375 click:.notice-item-compact H1c div.content-wrapper > div.dashboard-container > div.main-grid > div.right-col",
+    "P4@375 click:.notice-item-compact S6 div.section-card.notice-card > div.notice-list-compact > div.notice-item-compact > span.text",
+    "P4@375 click:.notice-item-compact S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 click:.notice-item-compact S5 div.dashboard-container > div.header-section > div.welcome-box > div.date-badge",
+    "P4@375 click:.notice-item-compact S5 div.status-timeline > div.step-item.active > div.step-content > span.step-desc",
+    "P4@375 click:.notice-item-compact S5 div.el-dialog__body > div.notice-meta > span.el-tag.el-tag--primary > span.el-tag__content",
+    "P4@375 click:.notice-item-compact S7 div.right-col > div.section-card.notice-card > div.card-header > a.view-all",
+    "P4@1440 baseline S6 div.section-card.notice-card > div.notice-list-compact > div.notice-item-compact > span.text",
+    "P4@1440 baseline S5 div.dashboard-container > div.header-section > div.welcome-box > div.date-badge",
+    "P4@1440 baseline S5 div.status-timeline > div.step-item.active > div.step-content > span.step-desc",
+    "P4@1440 baseline S7 div.right-col > div.section-card.notice-card > div.card-header > a.view-all",
+    "P4@1440 click:.notice-item-compact S6 div.section-card.notice-card > div.notice-list-compact > div.notice-item-compact > span.text",
+    "P4@1440 click:.notice-item-compact S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 click:.notice-item-compact S5 div.dashboard-container > div.header-section > div.welcome-box > div.date-badge",
+    "P4@1440 click:.notice-item-compact S5 div.status-timeline > div.step-item.active > div.step-content > span.step-desc",
+    "P4@1440 click:.notice-item-compact S5 div.el-dialog__body > div.notice-meta > span.el-tag.el-tag--primary > span.el-tag__content",
+    "P4@1440 click:.notice-item-compact S7 div.right-col > div.section-card.notice-card > div.card-header > a.view-all",
+    "P4@375 baseline S5 div.el-card__body > div.card-footer > button.el-button.el-button--success > span",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@375 baseline S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
+    "P4@1440 baseline S5 div.user-actions > div.notification-bell > div.el-badge.notif-badge > sup.el-badge__content.el-badge__content--danger",
     "P4@375 baseline S4 header.el-header.navbar > div.navbar-content > div.logo > span"
   ],
   "evidenceIssues": [],
   "manifest": {
-    "files": 17,
+    "files": 31,
     "missing": [],
     "mismatched": []
   },

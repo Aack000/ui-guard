@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OK — fading loading mask with opacity 0 must not count as coverage</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .wrap { position: relative; width: 240px; margin: 24px; padding: 16px; }
+  .mask { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+  .spinner { width: 24px; height: 24px; margin: 28px auto; }
+  button { min-height: 32px; padding: 4px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button type="button">保存</button>
+  <div class="mask"><div class="spinner"></div></div>
+</div>
+</body>
+</html>

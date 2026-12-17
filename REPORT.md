@@ -1,8 +1,26 @@
 # ui-guard 可行性验证报告
 
-日期：2026-12-15 · 版本：v0.0.41（demo） · 结论：**可行，建议进入下一阶段**
+日期：2026-12-17 · 版本：v0.0.42（demo） · 结论：**可行，建议进入下一阶段**
 
-## 最新结果（2026-12-15，v0.0.41）
+## 最新结果（2026-12-17，v0.0.42）
+
+P4 教师/管理端（Vue 3 + Element Plus）登录态扫描，修掉两个新误报：
+
+- **样本与范围**：P4 构建产物，管理端 `admin/dashboard、users、depts、tasks、audit、notices、settings` 与教师端 `teacher/dashboard、achievements、history、profile`，视口 375 / 1440；状态为 baseline + 1440 下新增用户/部门/任务/公告与审核弹窗。375 下点击“新增用户/新增部门”因按钮被裁到视口外而超时，本身作为响应式缺陷记录。只读扫描，未改被扫描项目；原始报告 `datasets/raw/P4-*.json`、截图 `shots/p4-*`（本地不提交）。
+- **真阳性（硬错误）**：
+  - 管理端 7 个路由 @375 H1c：固定 260px 侧栏只给主区留 115px，`main-content` 的 `overflow-x:hidden` 裁掉顶栏 `.user-actions`（520px > 375px，截图核对）；S4 顶栏用户名 26px/3 字竖排，dashboard 统计标签/快捷入口标题与说明竖排（×2~×3），tasks 页面标题 40px/6 字竖排。
+  - 管理端 dashboard @375 S3：四列统计卡片挤压后相邻 `stat-value` 重叠 31%、`stat-label` 重叠 49%（warn，DOM 坐标核对）；users/depts/audit/notices/settings @375 H4-partial：查询/重置按钮被裁切，3/4 或 4/5 采样点不可命中（warn，截图核对）。
+  - 教师端 dashboard @375 H1c：`left-col`/`right-col` 宽 400px 被 `content-wrapper` 裁切（416px > 375px，截图确认卡片/按钮右侧被切）；点击公告后 H3：弹窗 600px > 375px，关闭按钮在视口外（截图核对）。
+  - 管理端/教师端 @1440 全部 0 硬错误（含打开的 5 个弹窗）。
+- **真阳性（疑似）**：Element Plus 默认红色/绿色/黄色 tag、按钮、分页当前页、select placeholder 对比度 2.04~2.90:1（375/1440 均有）；teacher dashboard 日期徽标 4.40:1、步骤说明 2.56:1、S6 公告标题省略号 317px > 303px 无 title/tooltip、S7 “全部” 26×19；admin 徽标 2.90:1、面包屑 14px 高。
+- **误报修复**：
+  - **H4 透明加载遮罩**：teacher-history @375/@1440 在 Element Plus `.el-loading-mask` 淡出（`opacity: 0`）期间命中测试仍返回遮罩，导致卡片/表格操作按钮被报 H4 全覆盖；H4 现沿 `elementsFromPoint` 栈跳过 `opacity: 0` 与 `pointer-events: none` 节点。新增 `transparent-overlay.html`，两视口 0 报错；复测 teacher-history 双视口 0 硬错误。
+  - **H1c 负 margin 栅格**：teacher-profile @375 中 Element Plus `.el-row` 因 `margin: 0 -10px` 超出 `el-tabs__content` 10px，实际表单项内容全部在裁剪区内，被 H1c 误报；H1c 现对无直接文本且非交互的容器，要求至少有一个后代文本/控件真正越过裁剪右缘才报，同时消息改为报告裁剪边界而非视口。新增 `gutter-clip.html`，复测 teacher-profile 双视口 0 硬错误。
+- **漏报**：本轮未发现新的规则漏报；管理端 375 弹窗因触发按钮被裁切无法用 Playwright 打开，记录为布局不可达而不是弹窗漏报。
+- **标签与评估**：`labels.jsonl` 追加 14 条（11 真阳性 + 3 验证负样本：teacher-history H4 遮罩 ×2、teacher-profile H1c 栅格 ×1，`expectsAbsent: true`）；真实标签 50 条，**TP 36 / TN 7 / FP 0 / FN 0**，precision 1.0 / recall 1.0（7 条历史负样本仍未验证存在性）；合成 TP 105 / TN 20。`raw-manifest.json` 更新为 31 个原始报告。
+- **回归**：fixtures **233/233**、MCP **17/17**；未新增规则，只修 H4 / H1c 误报。
+
+## 上一阶段结果（2026-12-15，v0.0.41）
 
 登录态 OA 页面（P1，Vue 3 + Element Plus）连续扫描，补齐移动端弹窗与 Element Plus 表格组件带来的 3 处误报/漏报：
 

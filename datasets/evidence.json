@@ -171,5 +171,75 @@
     "type": "raw",
     "file": "P1-oa-notice.json",
     "selector": "div.toolbar > button.el-button.el-button--primary"
+  },
+  "real-033": {
+    "type": "raw",
+    "file": "P4-admin-dashboard.json",
+    "selector": "div.admin-layout > main.main-content > header.top-header > div.user-actions"
+  },
+  "real-034": {
+    "type": "raw",
+    "file": "P4-admin-dashboard.json",
+    "selector": "div.el-card.is-hover-shadow > div.el-card__body > div.stat-content > div.stat-label"
+  },
+  "real-035": {
+    "type": "raw",
+    "file": "P4-admin-dashboard.json",
+    "selector": "div.el-card.is-hover-shadow > div.el-card__body > div.stat-content > div.stat-value"
+  },
+  "real-036": {
+    "type": "raw",
+    "file": "P4-admin-users.json",
+    "selector": "form.el-form.el-form--default > div.el-form-item.asterisk-left > div.el-form-item__content > button.el-button"
+  },
+  "real-037": {
+    "type": "raw",
+    "file": "P4-admin-users.json",
+    "selector": "td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content"
+  },
+  "real-038": {
+    "type": "raw",
+    "file": "P4-admin-users.json",
+    "selector": "td.el-table_1_column_6.el-table__cell > div.cell > span.el-tag.el-tag--danger > span.el-tag__content"
+  },
+  "real-039": {
+    "type": "raw",
+    "file": "P4-teacher-dashboard.json",
+    "selector": "div.content-wrapper > div.dashboard-container > div.main-grid > div.left-col"
+  },
+  "real-040": {
+    "type": "raw",
+    "file": "P4-teacher-dashboard.json",
+    "selector": "div.content-wrapper > div.dashboard-container > div.el-overlay.el-modal-dialog > div.el-overlay-dialog"
+  },
+  "real-041": {
+    "type": "raw",
+    "file": "P4-teacher-dashboard.json",
+    "selector": "div.dashboard-container > div.header-section > div.welcome-box > div.date-badge"
+  },
+  "real-042": {
+    "type": "raw",
+    "file": "P4-teacher-dashboard.json",
+    "selector": "div.status-timeline > div.step-item.active > div.step-content > span.step-desc"
+  },
+  "real-043": {
+    "type": "raw",
+    "file": "P4-teacher-dashboard.json",
+    "selector": "div.section-card.notice-card > div.notice-list-compact > div.notice-item-compact > span.text"
+  },
+  "real-112": {
+    "type": "raw",
+    "file": "P4-teacher-history.json",
+    "selector": "td.el-table_1_column_4.el-table-fixed-column--right > div.cell > div > button.el-button.el-button--primary"
+  },
+  "real-113": {
+    "type": "raw",
+    "file": "P4-teacher-history.json",
+    "selector": "div.el-card.is-sm-shadow > div.el-card__body > div.card-footer > button.el-button.el-button--primary"
+  },
+  "real-114": {
+    "type": "raw",
+    "file": "P4-teacher-profile.json",
+    "selector": "div.el-tabs__content > div.el-tab-pane > form.el-form.el-form--default > div.el-row"
   }
 }

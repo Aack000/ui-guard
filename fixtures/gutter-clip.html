@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OK — guttered row negative margins must not trip H1c when content fits</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .tabs { width: 301px; margin: 16px; overflow-x: hidden; }
+  .row { display: flex; margin: 0 -10px; }
+  .col { flex: 1 1 0; padding: 0 10px; }
+  .label { display: inline-block; color: #222222; }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <div class="row">
+    <div class="col"><span class="label">姓名</span></div>
+    <div class="col"><span class="label">性别</span></div>
+  </div>
+</div>
+</body>
+</html>

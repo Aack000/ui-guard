@@ -9,10 +9,10 @@
 | 层 | 规则 | 内容 | 误报控制 |
 |---|---|---|---|
 | 硬错误 | H1 | 页面级水平溢出 | 排除横向滚动容器与 fixed 浮层 |
-| 硬错误 | H1c | 文本横向裁剪（无省略号） | 只查直接文本；`ellipsis`、`sr-only`（1px 裁剪）豁免 |
+| 硬错误 | H1c | 文本横向裁剪（无省略号） | 文本/控件裁剪；`ellipsis`、`sr-only`（1px 裁剪）豁免；负 margin 栅格空边不报 |
 | 硬错误 | H2 | 文本纵向裁剪 | `line-clamp` / `ellipsis` 豁免；`sr-only` 豁免 |
 | 硬错误 | H3 | fixed 浮层越出视口 / 模态内容横向溢出 | 纯装饰、`aria-hidden` / `inert`、`data-state=closed`、`pointer-events:none` 豁免；`role=dialog` 外壳比较 `scrollWidth` 与视口 |
-| 硬错误 | H4 | 可交互元素被完全遮挡、点不到 | 命中测试取栈顶；模态只查内部；滚动容器 / sticky 头 / disabled（含 `fieldset` 与祖先 `aria-disabled`）豁免 |
+| 硬错误 | H4 | 可交互元素被完全遮挡、点不到 | 命中测试取栈顶并跳过 `opacity: 0` / `pointer-events: none`；模态只查内部；滚动容器 / sticky 头 / disabled（含 `fieldset` 与祖先 `aria-disabled`）豁免 |
 | 疑似 | H4-partial | 部分采样点被遮挡 | warn，不作为交付阻塞 |
 | 硬错误 | H5 | 可交互元素互相重叠 | 只算可交互；父子包含 / 模态 / disabled 豁免；30% 面积阈值 |
 | 疑似 | S1 | 字体声明了但加载失败 | `document.fonts` 状态 |
@@ -76,14 +76,14 @@ claude mcp add -s user ui-guard -- node <绝对路径>/bin/ui-guard.js mcp
 ## 测试
 
 ```bash
-npm test                 # 187 项：多视口断言 + 交互状态 + 回归对比 + 新规则；末尾自动跑 MCP
-npm run eval             # 真实 36 + 合成 125 条标签的命中 / 误报 / 覆盖评估
+npm test                 # 233 项：多视口断言 + 交互状态 + 回归对比 + 新规则；末尾自动跑 MCP
+npm run eval             # 真实 50 + 合成 125 条标签的命中 / 误报 / 覆盖评估
 node test/run-mcp.js     # MCP stdio 端到端（17 项：取消/坏 JSON/baseline 安全）
 ```
 
-fixtures 覆盖：正常页的刻意设计（badge 重叠、省略号、line-clamp、横向滚动、关闭态抽屉、装饰光晕、竖排文字、模态背景、sr-only、fieldset disabled、透明渐变文字、transform 关闭抽屉、tooltip 省略号、模态内按钮行）、各类硬错误（含固定外壳内 dialog 溢出）、交互打开态、启动遮罩、低对比度、长任务。
+fixtures 覆盖：正常页的刻意设计（badge 重叠、省略号、line-clamp、横向滚动、关闭态抽屉、装饰光晕、竖排文字、模态背景、sr-only、fieldset disabled、透明渐变文字、transform 关闭抽屉、tooltip 省略号、模态内按钮行、透明加载遮罩、负 margin 栅格）、各类硬错误（含固定外壳内 dialog 溢出）、交互打开态、启动遮罩、低对比度、长任务。
 
-标签：`datasets/labels.jsonl`（真实 36 条）、`datasets/labels-synthetic.jsonl`（合成 125 条）、`datasets/evidence.json`；原始扫描报告在 `datasets/raw/`（本地，不提交），`datasets/raw-manifest.json` 记录文件 sha256；登录态截图在 `shots/`（本地，不提交）。
+标签：`datasets/labels.jsonl`（真实 50 条）、`datasets/labels-synthetic.jsonl`（合成 125 条）、`datasets/evidence.json`；原始扫描报告在 `datasets/raw/`（本地，不提交），`datasets/raw-manifest.json` 记录文件 sha256；登录态截图在 `shots/`（本地，不提交）。
 
 ## 设计原则
 

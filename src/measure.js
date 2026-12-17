@@ -201,6 +201,26 @@ export function measure() {
       }
       return null;
     };
+    // A guttered layout row (e.g. Element Plus el-row with negative margins)
+    // pokes past its overflow-x:hidden parent by the gutter width while its
+    // columns keep their real content/padding inside the clip. Only treat a
+    // text-less wrapper as clipped when a descendant text/control actually
+    // crosses the clip edge.
+    const hasDirectText = (node) => [...node.childNodes].some(
+      (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
+    );
+    const clipsRealContent = (el, clipRect) => {
+      if (hasDirectText(el) || el.matches(INTERACTIVE)) return true;
+      for (const child of el.querySelectorAll('*')) {
+        const ccs = getComputedStyle(child);
+        if (ccs.position === 'fixed' || ccs.position === 'absolute') continue;
+        const r2 = child.getBoundingClientRect();
+        if (r2.width <= 0 || r2.height <= 0) continue;
+        if (r2.right <= clipRect.right + EPS) continue;
+        if (child.matches(INTERACTIVE) || hasDirectText(child)) return true;
+      }
+      return false;
+    };
     const masked = all
       .filter((el) => {
         if (el === doc || el === document.body) return false;
@@ -222,7 +242,8 @@ export function measure() {
         // Root clipping is already covered by H1; only report inner wrappers here.
         if (docOverflow && (clip === doc || clip === document.body)) return false;
         const cr = clip.getBoundingClientRect();
-        return r.right > cr.right + EPS;
+        if (r.right <= cr.right + EPS) return false;
+        return clipsRealContent(el, cr);
       })
       .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right);
     // Keep only the outermost offender per clipped region (nav + its items).
@@ -230,7 +251,9 @@ export function measure() {
       .filter((el) => !masked.some((other) => other !== el && other.contains(el)))
       .slice(0, 5);
     for (const el of uniqueMasked) {
-      report('H1c', 'error', el, `content clipped horizontally by overflow-x: hidden (${Math.round(el.getBoundingClientRect().right)}px > viewport ${vw}px)`);
+      const clip = clippingAncestor(el);
+      const cr = clip.getBoundingClientRect();
+      report('H1c', 'error', el, `content clipped horizontally by overflow-x: hidden (${Math.round(el.getBoundingClientRect().right)}px > clip ${Math.round(cr.right)}px)`);
     }
   }
 
@@ -387,9 +410,18 @@ export function measure() {
     };
     let covered = 0;
     for (const [x, y] of points) {
-      const top = document.elementsFromPoint(x, y)[0];
+      const stack = document.elementsFromPoint(x, y);
+      const top = stack[0];
       if (top && underStickyHeader(top)) continue;
-      const hit = top && (top === el || el.contains(top));
+      // Hit testing still returns fully transparent overlays (e.g. an Element
+      // Plus loading mask during its fade-out transition). They obscure nothing
+      // visually, so skip them and keep walking down the stack.
+      let hit = false;
+      for (const node of stack) {
+        if (node === el || el.contains(node)) { hit = true; break; }
+        if (opacityZero(node) || getComputedStyle(node).pointerEvents === 'none') continue;
+        break;
+      }
       if (!hit) covered++;
     }
     if (covered === points.length) {

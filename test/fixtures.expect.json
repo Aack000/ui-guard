@@ -434,5 +434,42 @@
       "S5",
       "S7"
     ]
+  },
+  "transparent-overlay.html": {
+    "errorsAt": {
+      "375": [],
+      "1280": []
+    },
+    "noWarns": [
+      "H3",
+      "H4",
+      "H4-partial",
+      "H5",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7"
+    ]
+  },
+  "gutter-clip.html": {
+    "errorsAt": {
+      "375": [],
+      "1280": []
+    },
+    "noWarns": [
+      "H1c",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7"
+    ]
   }
 }
